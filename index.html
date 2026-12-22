@@ -1,0 +1,2814 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="世界史演習" />
+  <meta name="theme-color" content="#0b1120" id="themeColorMeta" />
+  <title>世界史基礎演習 | SEKAISHI</title>
+  <style>
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --nav-h: 64px;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-elev: #111827;
+      --card: #162033;
+      --card-2: #1e293b;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --text-sub: #cbd5e1;
+      --text-dim: #94a3b8;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --accent-text: #fbbf24;
+      --primary: #3b82f6;
+      --primary-soft: rgba(59, 130, 246, 0.18);
+      --ok: #10b981;
+      --ok-soft: rgba(16, 185, 129, 0.18);
+      --weak: #f43f5e;
+      --weak-soft: rgba(244, 63, 94, 0.18);
+      --warn: #eab308;
+      --warn-soft: rgba(234, 179, 8, 0.18);
+      --sheet-blank: #dc2626;
+      --sheet-blank-bg: #b91c1c;
+      --sheet-mark: #d97706;
+      --sheet-mark-bg: #b45309;
+      --mark-hl: rgba(250, 204, 21, 0.22);
+      --mark-hl-border: rgba(250, 204, 21, 0.55);
+      --blank-hl: rgba(59, 130, 246, 0.22);
+      --blank-hl-border: rgba(96, 165, 250, 0.6);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+    }
+
+    html:not([data-theme="dark"]) {
+      --bg: #f1f5f9;
+      --bg-elev: #ffffff;
+      --card: #ffffff;
+      --card-2: #f8fafc;
+      --border: rgba(15, 23, 42, 0.1);
+      --text: #0f172a;
+      --text-sub: #334155;
+      --text-dim: #64748b;
+      --accent: #d97706;
+      --accent-soft: rgba(217, 119, 6, 0.12);
+      --accent-text: #b45309;
+      --primary: #2563eb;
+      --primary-soft: rgba(37, 99, 235, 0.12);
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.12);
+      --weak: #e11d48;
+      --weak-soft: rgba(225, 29, 72, 0.12);
+      --warn: #ca8a04;
+      --warn-soft: rgba(202, 138, 4, 0.14);
+      --sheet-blank: #dc2626;
+      --sheet-blank-bg: #dc2626;
+      --sheet-mark: #d97706;
+      --sheet-mark-bg: #d97706;
+      --mark-hl: rgba(254, 240, 138, 0.85);
+      --mark-hl-border: rgba(217, 119, 6, 0.45);
+      --blank-hl: rgba(219, 234, 254, 0.9);
+      --blank-hl-border: rgba(37, 99, 235, 0.45);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      overscroll-behavior-y: none;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    /* ========= Splash Screen ========= */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #0b1120;
+      background-image: radial-gradient(circle at 50% 42%, rgba(245, 158, 11, 0.16) 0%, rgba(59, 130, 246, 0.08) 38%, rgba(11, 17, 32, 0) 70%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--safe-top) 24px var(--safe-bottom);
+      opacity: 1;
+      transform: scale(1);
+      transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html:not([data-theme="dark"]) .splash-screen {
+      background: #ffffff;
+      background-image: radial-gradient(circle at 50% 42%, rgba(217, 119, 6, 0.12) 0%, rgba(37, 99, 235, 0.06) 38%, rgba(255, 255, 255, 0) 70%);
+    }
+
+    .splash-screen.is-leaving {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .splash-screen.is-gone {
+      display: none;
+    }
+
+    .splash-emblem {
+      position: relative;
+      width: 124px;
+      height: 124px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      animation: splashPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.88s both;
+    }
+
+    .splash-ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 0 14px rgba(245, 158, 11, 0.38));
+    }
+
+    .splash-ring-track {
+      fill: none;
+      stroke: rgba(148, 163, 184, 0.16);
+      stroke-width: 5.5;
+    }
+
+    .splash-ring-progress {
+      fill: none;
+      stroke: url(#splashRingGrad);
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      stroke-dasharray: 314.16;
+      stroke-dashoffset: 314.16;
+      animation: splashDraw 0.88s cubic-bezier(0.25, 0.9, 0.32, 1) 0.05s forwards;
+    }
+
+    .splash-letter {
+      position: relative;
+      z-index: 2;
+      font-size: 46px;
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(150deg, #ffffff 10%, #fde68a 58%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      opacity: 0;
+      transform: scale(0.84);
+      animation: splashIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+    }
+
+    html:not([data-theme="dark"]) .splash-letter {
+      background: linear-gradient(150deg, #0f172a 10%, #b45309 65%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .splash-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.34em;
+      text-indent: 0.34em;
+      color: var(--text);
+      opacity: 0;
+      animation: splashUp 0.42s ease 0.24s forwards;
+    }
+
+    .splash-sub {
+      margin-top: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      opacity: 0;
+      animation: splashUp 0.42s ease 0.38s forwards;
+    }
+
+    @keyframes splashDraw { to { stroke-dashoffset: 0; } }
+    @keyframes splashIn { to { opacity: 1; transform: scale(1); } }
+    @keyframes splashPop { 0% { transform: scale(1); } 45% { transform: scale(1.055); } 100% { transform: scale(1); } }
+    @keyframes splashUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ========= App Shell ========= */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 17, 32, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(var(--safe-top) + 10px) 16px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    html:not([data-theme="dark"]) .app-header {
+      background: rgba(255, 255, 255, 0.88);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      font-weight: 900;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-dim);
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .pill-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      white-space: nowrap;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .main-container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 14px 14px calc(var(--nav-h) + var(--safe-bottom) + 26px);
+    }
+
+    .tab-view {
+      display: none;
+    }
+
+    .tab-view.active {
+      display: block;
+      animation: fadeTab 0.18s ease;
+    }
+
+    @keyframes fadeTab {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ========= Common Components ========= */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-dim);
+      letter-spacing: 0.04em;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 9px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .btn-ok {
+      background: var(--ok);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .btn-weak {
+      background: var(--weak);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .btn-ghost {
+      background: transparent;
+    }
+
+    .select-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .select-box, .text-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .chip.active-weak {
+      background: var(--weak);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .chip.active-save {
+      background: var(--primary);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--card-2);
+      color: var(--text-dim);
+      border: 1px solid var(--border);
+    }
+
+    .badge-ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+    .badge-weak { background: var(--weak-soft); color: var(--weak); border-color: transparent; }
+    .badge-warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+    .badge-accent { background: var(--accent-soft); color: var(--accent-text); border-color: transparent; }
+
+    .c-ok { color: var(--ok); }
+    .c-weak { color: var(--weak); }
+    .c-accent { color: var(--accent-text); }
+
+    /* ========= Home Tab ========= */
+    .hero-stats {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .hero-pct {
+      font-size: 38px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-pct span {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-dim);
+      margin-left: 2px;
+    }
+
+    .hero-ratio {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-dim);
+    }
+
+    .progress-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--card-2);
+      overflow: hidden;
+      display: flex;
+      margin-bottom: 14px;
+    }
+
+    .pb-ok { background: var(--ok); height: 100%; transition: width 0.3s ease; }
+    .pb-weak { background: var(--weak); height: 100%; transition: width 0.3s ease; }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .stat-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .lec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 400px) {
+      .lec-grid { grid-template-columns: 1fr; }
+    }
+
+    .lec-card {
+      text-align: left;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .lec-card:active { transform: scale(0.98); }
+
+    .lec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .lec-num {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent-text);
+    }
+
+    .lec-pct {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--ok);
+    }
+
+    .lec-title {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .lec-bar {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .lec-bar-fill {
+      height: 100%;
+      background: var(--ok);
+    }
+
+    .lec-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-dim);
+      font-weight: 600;
+    }
+
+    /* ========= Reading / Red Sheet Tab ========= */
+    .read-toolbar {
+      position: sticky;
+      top: calc(var(--safe-top) + 55px);
+      z-index: 30;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-name {
+      font-size: 16px;
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .section-sub {
+      font-size: 11px;
+      color: var(--text-dim);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .body-para {
+      font-size: 15.5px;
+      line-height: 2.05;
+      margin: 0 0 14px;
+      color: var(--text);
+      text-align: justify;
+    }
+
+    .body-para:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Inline Red-Sheet Tokens */
+    .tok {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 1px 6px;
+      margin: 0 2px;
+      border-radius: 6px;
+      font-weight: 800;
+      cursor: pointer;
+      vertical-align: baseline;
+      line-height: 1.5;
+      transition: background 0.15s ease, color 0.15s ease;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .tok-blank {
+      background: var(--blank-hl);
+      border: 1px solid var(--blank-hl-border);
+      color: var(--text);
+    }
+
+    .tok-mark {
+      background: var(--mark-hl);
+      border: 1px solid var(--mark-hl-border);
+      color: var(--text);
+    }
+
+    .tok-num {
+      font-size: 11px;
+      font-weight: 900;
+      opacity: 0.75;
+    }
+
+    .tok.is-masked {
+      background: var(--sheet-blank-bg) !important;
+      border-color: transparent !important;
+      color: transparent !important;
+      box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.22);
+    }
+
+    .tok.tok-mark.is-masked {
+      background: var(--sheet-mark-bg) !important;
+    }
+
+    .tok.is-masked .tok-num {
+      color: rgba(255, 255, 255, 0.85) !important;
+    }
+
+    .tok.is-masked .tok-ans {
+      opacity: 0;
+    }
+
+    .tok.is-weak-ring {
+      box-shadow: 0 0 0 2px var(--weak);
+    }
+
+    .tok.is-ok-ring {
+      border-color: var(--ok);
+    }
+
+    .tok-flag {
+      font-size: 10px;
+      font-weight: 900;
+      line-height: 1;
+      padding: 1px 4px;
+      border-radius: 4px;
+      margin-left: 1px;
+    }
+
+    .tok-flag-weak { background: var(--weak); color: #fff; }
+    .tok-flag-warn { background: var(--warn); color: #111; }
+    .tok-flag-ok { background: var(--ok); color: #fff; }
+
+    /* Map Quiz Box inside Section */
+    .map-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .map-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent-text);
+      margin-bottom: 8px;
+    }
+
+    .map-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 6px;
+      font-size: 13.5px;
+    }
+
+    .map-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-weight: 900;
+      font-size: 12px;
+      margin-right: 6px;
+    }
+
+    /* Quick Action Bar for tapped token */
+    .token-inspector {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(var(--nav-h) + var(--safe-bottom) + 10px);
+      z-index: 60;
+      max-width: 736px;
+      margin: 0 auto;
+      background: var(--bg-elev);
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 10px 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .token-inspector.show {
+      display: flex;
+    }
+
+    .ti-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .ti-ans {
+      font-size: 14px;
+      font-weight: 900;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ti-meta {
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    .ti-btns {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* ========= Flashcards Tab ========= */
+    .card-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-dim);
+    }
+
+    .swipe-stage {
+      position: relative;
+      min-height: 350px;
+      margin-bottom: 12px;
+    }
+
+    .flashcard {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      min-height: 340px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      overflow: hidden;
+    }
+
+    .swipe-stamp {
+      position: absolute;
+      top: 18px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 900;
+      border: 2.5px solid;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .stamp-ok {
+      left: 16px;
+      color: var(--ok);
+      border-color: var(--ok);
+      transform: rotate(-10deg);
+    }
+
+    .stamp-weak {
+      right: 16px;
+      color: var(--weak);
+      border-color: var(--weak);
+      transform: rotate(10deg);
+    }
+
+    .card-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .bookmark-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      cursor: pointer;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bookmark-btn.saved {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .card-question {
+      font-size: 16.5px;
+      line-height: 1.85;
+      font-weight: 600;
+      color: var(--text);
+      margin: 14px 0;
+    }
+
+    .q-blank {
+      display: inline-block;
+      padding: 1px 10px;
+      margin: 0 3px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1.5px dashed var(--accent);
+      color: var(--accent-text);
+      font-weight: 900;
+    }
+
+    .card-answer-box {
+      background: var(--ok-soft);
+      border: 1px solid var(--ok);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      margin: 10px 0 14px;
+    }
+
+    .card-answer-text {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .card-context-full {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--text-sub);
+      background: var(--card-2);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .card-context-full strong {
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+
+    .card-note-box {
+      font-size: 13px;
+      color: var(--text-sub);
+      background: var(--warn-soft);
+      border-left: 3px solid var(--warn);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+    }
+
+    .tap-hint {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-dim);
+      margin-top: 8px;
+    }
+
+    .card-dock {
+      display: grid;
+      grid-template-columns: 1fr auto auto 1fr;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* ========= List Tab ========= */
+    .list-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
+      margin-bottom: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .list-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .list-ans {
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .list-ans.masked {
+      background: var(--sheet-blank-bg);
+      color: transparent;
+      border-radius: 6px;
+      padding: 0 8px;
+      user-select: none;
+    }
+
+    .list-ctx {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+
+    /* ========= Bottom Nav ========= */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 70;
+      height: calc(var(--nav-h) + var(--safe-bottom));
+      padding-bottom: var(--safe-bottom);
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    html:not([data-theme="dark"]) .bottom-nav {
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--text-dim);
+      cursor: pointer;
+      padding: 6px 2px;
+    }
+
+    .nav-btn.active {
+      color: var(--accent-text);
+    }
+
+    .nav-ico {
+      font-size: 19px;
+      line-height: 1;
+    }
+
+    .nav-lbl {
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    /* ========= Modal & Toast ========= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 600px;
+      max-height: 82vh;
+      overflow-y: auto;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .toast {
+      position: fixed;
+      top: calc(var(--safe-top) + 64px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 150;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-dim);
+      font-size: 13.5px;
+      line-height: 1.7;
+    }
+
+    textarea.code-area {
+      width: 100%;
+      min-height: 110px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      resize: vertical;
+    }
+  </style>
+</head>
+<body>
+  <!-- Splash Screen -->
+  <div class="splash-screen" id="splashScreen" role="status" aria-label="起動画面">
+    <div class="splash-emblem">
+      <svg class="splash-ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+        <defs>
+          <linearGradient id="splashRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fde68a" />
+            <stop offset="52%" stop-color="#f59e0b" />
+            <stop offset="100%" stop-color="#ea580c" />
+          </linearGradient>
+        </defs>
+        <circle class="splash-ring-track" cx="60" cy="60" r="50" />
+        <circle class="splash-ring-progress" cx="60" cy="60" r="50" transform="rotate(-90 60 60)" />
+      </svg>
+      <div class="splash-letter">世</div>
+    </div>
+    <div class="splash-title">SEKAISHI</div>
+    <div class="splash-sub" id="splashSub">世界史基礎演習アプリ</div>
+  </div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-icon">世</div>
+      <div class="brand-text">
+        <div class="brand-title">世界史基礎演習</div>
+        <div class="brand-sub" id="headerSub">読込中...</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span class="pill-badge" id="todayBadge">今日 0問</span>
+      <button class="icon-btn" id="btnThemeToggle" type="button" aria-label="テーマ切替">🌙</button>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- TAB 1: HOME -->
+    <section class="tab-view active" id="tab-home">
+      <div class="panel">
+        <div class="panel-title">
+          <span>全体の習得状況</span>
+          <span class="badge badge-accent" id="homeLecCount">0講 登録済</span>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-pct" id="homePct">0<span>%</span></div>
+          <div class="hero-ratio" id="homeRatio">0 / 0 項目</div>
+        </div>
+        <div class="progress-bar">
+          <div class="pb-ok" id="pbMastered" style="width:0%"></div>
+          <div class="pb-weak" id="pbWeak" style="width:0%"></div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="stat-val c-ok" id="statMastered">0</div>
+            <div class="stat-lbl">覚えた ◯</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val c-weak" id="statWeak">0</div>
+            <div class="stat-lbl">苦手 ✕</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statUnseen">0</div>
+            <div class="stat-lbl">未学習</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val c-accent" id="statSaved">0</div>
+            <div class="stat-lbl">🔖 保存</div>
+          </div>
+        </div>
+        <div class="quick-actions">
+          <button class="btn btn-weak" id="btnQuickWeakCards" type="button">🔥 苦手✕だけカード</button>
+          <button class="btn btn-accent" id="btnQuickReadWeak" type="button">🟥 苦手✕だけ赤シート</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span>講ごとの進捗</span>
+          <span style="font-size:11px;font-weight:600;">タップで本文演習へ</span>
+        </div>
+        <div class="lec-grid" id="homeLecGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: READ (RED SHEET) -->
+    <section class="tab-view" id="tab-read">
+      <div class="read-toolbar">
+        <div class="select-row" style="margin-bottom:8px;">
+          <select class="select-box" id="readLecSelect"></select>
+          <select class="select-box" id="readSecSelect"></select>
+        </div>
+        <div class="chip-row" id="readMaskChips" style="margin-bottom:6px;">
+          <button class="chip active" data-mask="blank" type="button">カッコのみ隠す</button>
+          <button class="chip" data-mask="all" type="button">カッコ＋マーカー</button>
+          <button class="chip" data-mask="weak" type="button">✕・△のみ隠す</button>
+          <button class="chip" data-mask="none" type="button">全表示</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:11px;color:var(--text-dim);font-weight:600;">語句タップで開閉＆評価バー表示</span>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-sm" id="btnReadResetMask" type="button">🟥 全部隠す</button>
+            <button class="btn btn-sm btn-primary" id="btnReadToCards" type="button">🃏 この講でカード</button>
+          </div>
+        </div>
+      </div>
+      <div id="readContent"></div>
+    </section>
+
+    <!-- TAB 3: FLASHCARDS -->
+    <section class="tab-view" id="tab-cards">
+      <div class="panel" style="padding:12px;">
+        <div class="select-row" style="margin-bottom:8px;">
+          <select class="select-box" id="cardLecSelect"></select>
+          <select class="select-box" id="cardTypeSelect">
+            <option value="all">全タイプ（カッコ・マーカー・地図）</option>
+            <option value="blank">カッコ穴埋めのみ</option>
+            <option value="mark">マーカー重要語句のみ</option>
+            <option value="map">地図問題のみ</option>
+          </select>
+        </div>
+        <div class="chip-row" id="cardTargetChips" style="margin-bottom:0;">
+          <button class="chip active" data-target="todo" type="button">未習得</button>
+          <button class="chip" data-target="weak" type="button">苦手 ✕</button>
+          <button class="chip" data-target="saved" type="button">🔖 保存</button>
+          <button class="chip" data-target="all" type="button">すべて</button>
+        </div>
+      </div>
+
+      <div class="card-topbar">
+        <span id="cardProgressText">0 / 0</span>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-sm" id="btnCardShuffle" type="button">🔀 シャッフル</button>
+          <button class="btn btn-sm" id="btnCardUndo" type="button">↩ 戻す</button>
+        </div>
+      </div>
+
+      <div class="swipe-stage" id="swipeStage"></div>
+
+      <div class="card-dock" id="cardDock" style="display:none;">
+        <button class="btn btn-weak" id="btnSwipeWeak" type="button">✕ 覚えてない</button>
+        <button class="btn" id="btnSwipeFlip" type="button">🔄 答え</button>
+        <button class="bookmark-btn" id="btnSwipeSave" type="button" aria-label="保存">☆</button>
+        <button class="btn btn-ok" id="btnSwipeOk" type="button">覚えてる ◯</button>
+      </div>
+    </section>
+
+    <!-- TAB 4: LIST & SEARCH -->
+    <section class="tab-view" id="tab-list">
+      <div class="panel" style="padding:12px;">
+        <input class="text-input" id="listSearchInput" type="search" placeholder="語句・人物・事件・年代を検索..." style="margin-bottom:8px;" />
+        <div class="select-row" style="margin-bottom:8px;">
+          <select class="select-box" id="listLecSelect"></select>
+          <select class="select-box" id="listStatusSelect">
+            <option value="all">ステータス：すべて</option>
+            <option value="weak">苦手 ✕ のみ</option>
+            <option value="saved">🔖 保存のみ</option>
+            <option value="unseen">未学習のみ</option>
+            <option value="mastered">覚えた ◯ のみ</option>
+          </select>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:12px;color:var(--text-dim);font-weight:700;" id="listCountText">0件</span>
+          <button class="btn btn-sm" id="btnListMaskToggle" type="button">🟥 赤シート：OFF</button>
+        </div>
+      </div>
+      <div id="listContainer"></div>
+    </section>
+
+    <!-- TAB 5: MANAGE -->
+    <section class="tab-view" id="tab-manage">
+      <div class="panel">
+        <div class="panel-title"><span>読み込まれたデータファイル</span></div>
+        <div id="loadedPacksInfo" style="font-size:13px;color:var(--text-sub);line-height:1.7;"></div>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-sm btn-accent" id="btnToggleDemo" type="button">🧪 動作テスト用サンプルを読み込む</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span>学習履歴のバックアップ・復元</span></div>
+        <p style="font-size:12.5px;color:var(--text-dim);margin:0 0 10px;">
+          学習履歴はこの端末のブラウザ内に自動保存されます。機種変更やキャッシュ消去に備えてJSONで保存できます。
+        </p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <button class="btn btn-sm btn-primary" id="btnExportBackup" type="button">📤 バックアップを作成</button>
+          <button class="btn btn-sm" id="btnImportBackup" type="button">📥 下のJSONから復元</button>
+        </div>
+        <textarea class="code-area" id="backupTextarea" placeholder="バックアップJSONがここに表示されます／復元時は貼り付けてください"></textarea>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span>JSONデータの手動インポート（テスト用）</span></div>
+        <p style="font-size:12.5px;color:var(--text-dim);margin:0 0 8px;">
+          通常は <code>sekaishi_lec1.js</code> 等をGitHubにアップロードするだけで自動読込されます。一時的にJSONを貼り付けて追加することもできます。
+        </p>
+        <textarea class="code-area" id="customPackTextarea" placeholder='{"id":"lec1","lec":1,"title":"第1講 ...","sections":[...]}'></textarea>
+        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+          <button class="btn btn-sm btn-primary" id="btnAddCustomPack" type="button">＋ パックを追加</button>
+          <button class="btn btn-sm" id="btnClearCustomPacks" type="button">手動パックを全削除</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span>データリセット</span></div>
+        <button class="btn btn-sm btn-weak" id="btnResetProgress" type="button">🗑 学習履歴を初期状態に戻す</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Token Inspector (for Red Sheet) -->
+  <div class="token-inspector" id="tokenInspector">
+    <div class="ti-info">
+      <div class="ti-ans" id="tiAns"></div>
+      <div class="ti-meta" id="tiMeta"></div>
+    </div>
+    <div class="ti-btns">
+      <button class="btn btn-sm btn-weak" id="tiBtnWeak" type="button">✕</button>
+      <button class="btn btn-sm btn-ok" id="tiBtnOk" type="button">◯</button>
+      <button class="btn btn-sm" id="tiBtnSave" type="button">🔖</button>
+      <button class="btn btn-sm btn-ghost" id="tiBtnClose" type="button">✕閉</button>
+    </div>
+  </div>
+
+  <!-- Detail / Memo Modal -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal-sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span class="badge badge-accent" id="modalMeta"></span>
+        <button class="btn btn-sm" id="btnCloseModal" type="button">閉じる</button>
+      </div>
+      <div style="font-size:22px;font-weight:900;margin-bottom:10px;" id="modalAnswer"></div>
+      <div class="card-context-full" id="modalContext"></div>
+      <div id="modalNoteStatic"></div>
+      <div style="margin-top:10px;">
+        <div style="font-size:12px;font-weight:800;color:var(--text-dim);margin-bottom:4px;">✏️ 自分用メモ</div>
+        <textarea class="code-area" id="modalUserMemo" style="min-height:70px;font-family:var(--font-sans);" placeholder="語呂合わせ・関連事項などをメモ..."></textarea>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+        <button class="btn btn-ok" id="modalBtnOk" type="button" style="flex:1;">覚えてる ◯</button>
+        <button class="btn btn-weak" id="modalBtnWeak" type="button" style="flex:1;">✕ 苦手</button>
+        <button class="btn" id="modalBtnSave" type="button">🔖</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="メインメニュー">
+    <button class="nav-btn active" data-tab="home" type="button">
+      <span class="nav-ico">🏠</span>
+      <span class="nav-lbl">ホーム</span>
+    </button>
+    <button class="nav-btn" data-tab="read" type="button">
+      <span class="nav-ico">🟥</span>
+      <span class="nav-lbl">赤シート</span>
+    </button>
+    <button class="nav-btn" data-tab="cards" type="button">
+      <span class="nav-ico">🃏</span>
+      <span class="nav-lbl">カード</span>
+    </button>
+    <button class="nav-btn" data-tab="list" type="button">
+      <span class="nav-ico">📋</span>
+      <span class="nav-lbl">一覧</span>
+    </button>
+    <button class="nav-btn" data-tab="manage" type="button">
+      <span class="nav-ico">⚙️</span>
+      <span class="nav-lbl">管理</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ========= Storage Keys ========= */
+      var STORAGE_PREFIX = 'sekaishi_app_v1_';
+      var PROGRESS_KEY = STORAGE_PREFIX + 'progress';
+      var DAILY_KEY = STORAGE_PREFIX + 'daily';
+      var MEMO_KEY = STORAGE_PREFIX + 'memos';
+      var THEME_KEY = STORAGE_PREFIX + 'theme';
+      var PACK_CACHE_KEY = STORAGE_PREFIX + 'pack_cache';
+      var CUSTOM_PACKS_KEY = STORAGE_PREFIX + 'custom_packs';
+      var DEMO_FLAG_KEY = STORAGE_PREFIX + 'demo_on';
+
+      /* ========= Candidate Data Files (Auto-Discovery) ========= */
+      var CANDIDATE_FILES = [];
+      for (var i = 1; i <= 30; i++) {
+        CANDIDATE_FILES.push('sekaishi_lec' + i + '.js');
+      }
+      for (var j = 1; j <= 5; j++) {
+        CANDIDATE_FILES.push('sekaishi_extra' + j + '.js');
+      }
+
+      /* ========= Global Pack Registration Hook ========= */
+      var rawPacks = [];
+      var loadedFileNames = [];
+
+      window.registerSekaishiPack = function (pack) {
+        if (!pack || !pack.id) return;
+        for (var k = 0; k < rawPacks.length; k++) {
+          if (rawPacks[k].id === pack.id) {
+            rawPacks[k] = pack;
+            return;
+          }
+        }
+        rawPacks.push(pack);
+      };
+
+      /* ========= Demo Pack (Optional Preview) ========= */
+      var DEMO_PACK = {
+        id: 'demo-lec0',
+        lec: 0,
+        title: '【サンプル】動作確認デモ',
+        isDemo: true,
+        sections: [
+          {
+            id: 'demo-s1',
+            title: '【デモ】赤シート＆カードの動作確認',
+            page: 'Sample',
+            body: [
+              'このアプリでは、プリントのカッコ穴埋め（例：[[b:demo-b1|1|アウストラロピテクス|]]）と、マーカー重要語句（例：[[m:demo-m1|猿人|]]）の両方をそのまま赤シートで隠して演習できます。',
+              'プリントに「✕」が付いていた箇所（例：[[b:demo-b2|2|北京原人|x]]）は最初から苦手登録され、「✕・△のみ隠す」モードや苦手カード周回で重点的に復習できます。'
+            ],
+            mapQuiz: {
+              title: '地図穴埋めデモ',
+              items: [
+                { id: 'demo-map-a', label: 'a', prompt: 'イラク東北部にある初期農耕集落の遺跡', answer: 'ジャルモ', mark: '' }
+              ]
+            },
+            notes: {
+              'demo-b2': { note: '中国の周口店で発見。火の使用の痕跡あり。' }
+            }
+          }
+        ]
+      };
+
+      /* ========= App State ========= */
+      var state = {
+        activeTab: 'home',
+        packs: [],       // compiled lecture packs
+        items: [],       // flattened study items (blanks, marks, maps)
+        itemMap: {},     // id -> item
+        progress: {},    // id -> { status: 'unseen'|'weak'|'mastered', saved: bool, correct: n, wrong: n }
+        memos: {},       // id -> string
+        daily: { date: '', count: 0 },
+
+        // Read tab
+        readLecId: 'all',
+        readSecId: 'all',
+        readMaskMode: 'blank', // 'blank' | 'all' | 'weak' | 'none'
+        revealedTokens: {},    // tokenId -> true (temporarily unmasked)
+        inspectedItemId: null,
+
+        // Cards tab
+        cardLecId: 'all',
+        cardType: 'all',
+        cardTarget: 'todo',
+        cardDeck: [],
+        cardIndex: 0,
+        cardFlipped: false,
+        cardUndoStack: [],
+        cardSessionStats: { ok: 0, weak: 0 },
+
+        // List tab
+        listSearch: '',
+        listLecId: 'all',
+        listStatus: 'all',
+        listMasked: false,
+        listUnmasked: {},
+
+        // Modal
+        modalItemId: null
+      };
+
+      /* ========= Utilities ========= */
+      function escHtml(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function todayStr() {
+        var d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      var toastTimer = null;
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove('show');
+        }, 1900);
+      }
+
+      function shuffleArr(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+        }
+        return a;
+      }
+
+      /* ========= Theme ========= */
+      function getThemePref() {
+        try { return localStorage.getItem(THEME_KEY) || 'dark'; } catch (e) { return 'dark'; }
+      }
+
+      function applyTheme(theme, save) {
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('themeColorMeta');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b1120' : '#ffffff');
+        var btn = document.getElementById('btnThemeToggle');
+        if (btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+        if (save) {
+          try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+        }
+      }
+
+      /* ========= Persistence ========= */
+      function loadStorage() {
+        try {
+          state.progress = JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}') || {};
+        } catch (e) { state.progress = {}; }
+        try {
+          state.memos = JSON.parse(localStorage.getItem(MEMO_KEY) || '{}') || {};
+        } catch (e) { state.memos = {}; }
+        try {
+          var d = JSON.parse(localStorage.getItem(DAILY_KEY) || '{}') || {};
+          if (d.date === todayStr()) state.daily = d;
+          else state.daily = { date: todayStr(), count: 0 };
+        } catch (e) { state.daily = { date: todayStr(), count: 0 }; }
+      }
+
+      function saveProgress() {
+        try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(state.progress)); } catch (e) {}
+      }
+
+      function saveMemos() {
+        try { localStorage.setItem(MEMO_KEY, JSON.stringify(state.memos)); } catch (e) {}
+      }
+
+      function bumpDaily() {
+        var t = todayStr();
+        if (state.daily.date !== t) state.daily = { date: t, count: 0 };
+        state.daily.count++;
+        try { localStorage.setItem(DAILY_KEY, JSON.stringify(state.daily)); } catch (e) {}
+        updateHeader();
+      }
+
+      function getRec(id) {
+        var r = state.progress[id];
+        if (!r) {
+          var item = state.itemMap[id];
+          var initStatus = (item && (item.initialMark === 'x' || item.initialMark === 't')) ? 'weak' : 'unseen';
+          r = { status: initStatus, saved: false, correct: 0, wrong: 0 };
+        }
+        return r;
+      }
+
+      function setItemStatus(id, status, countStudy) {
+        var prev = getRec(id);
+        var next = {
+          status: status,
+          saved: !!prev.saved,
+          correct: (prev.correct || 0) + (countStudy && status === 'mastered' ? 1 : 0),
+          wrong: (prev.wrong || 0) + (countStudy && status === 'weak' ? 1 : 0)
+        };
+        state.progress[id] = next;
+        saveProgress();
+        if (countStudy) bumpDaily();
+      }
+
+      function toggleItemSaved(id) {
+        var prev = getRec(id);
+        var next = Object.assign({}, prev, { saved: !prev.saved });
+        state.progress[id] = next;
+        saveProgress();
+        return next.saved;
+      }
+
+      /* ========= Token Parser & Pack Compiler ========= */
+      // Syntax in body paragraphs:
+      //   [[b:id|label|answer|mark]]  -> Blank (カッコ穴埋め)
+      //   [[m:id|answer|mark]]        -> Marker (マーカー重要語句)
+      var TOKEN_RE = /\[\[(b|m):([^\]]+)\]\]/g;
+
+      function stripAllTokens(para, targetId) {
+        return para.replace(TOKEN_RE, function (_, kind, body) {
+          var parts = body.split('|');
+          var id = parts[0];
+          var ans = kind === 'b' ? (parts[2] || '') : (parts[1] || '');
+          if (targetId && id === targetId) {
+            return '【 　？　 】';
+          }
+          return ans;
+        });
+      }
+
+      function highlightTokenInPara(para, targetId) {
+        var out = '';
+        var lastIdx = 0;
+        TOKEN_RE.lastIndex = 0;
+        var m;
+        while ((m = TOKEN_RE.exec(para)) !== null) {
+          out += escHtml(para.slice(lastIdx, m.index));
+          var kind = m[1];
+          var parts = m[2].split('|');
+          var id = parts[0];
+          var ans = kind === 'b' ? (parts[2] || '') : (parts[1] || '');
+          if (id === targetId) {
+            out += '<strong>' + escHtml(ans) + '</strong>';
+          } else {
+            out += escHtml(ans);
+          }
+          lastIdx = TOKEN_RE.lastIndex;
+        }
+        out += escHtml(para.slice(lastIdx));
+        return out;
+      }
+
+      function extractContextSnippet(para, targetId) {
+        // Extract the sentence containing the target token for crisp flashcard questions
+        var placeholder = '___TARGET_SLOT___';
+        var plain = para.replace(TOKEN_RE, function (_, kind, body) {
+          var parts = body.split('|');
+          var id = parts[0];
+          var ans = kind === 'b' ? (parts[2] || '') : (parts[1] || '');
+          return id === targetId ? placeholder : ans;
+        });
+        var sentences = plain.split(/(?<=。)/);
+        var chosen = plain;
+        for (var i = 0; i < sentences.length; i++) {
+          if (sentences[i].indexOf(placeholder) !== -1) {
+            chosen = sentences[i].trim();
+            // If sentence is very short, include previous sentence for context
+            if (chosen.length < 28 && i > 0) {
+              chosen = sentences[i - 1].trim() + chosen;
+            }
+            break;
+          }
+        }
+        return chosen;
+      }
+
+      function compilePacks(packsInput) {
+        var sorted = packsInput.slice().sort(function (a, b) {
+          return (a.lec || 0) - (b.lec || 0);
+        });
+        state.packs = sorted;
+        state.items = [];
+        state.itemMap = {};
+
+        sorted.forEach(function (pack) {
+          var lecLabel = pack.lec > 0 ? ('第' + pack.lec + '講') : 'デモ';
+          (pack.sections || []).forEach(function (sec) {
+            var notesMap = sec.notes || {};
+            (sec.body || []).forEach(function (para) {
+              TOKEN_RE.lastIndex = 0;
+              var m;
+              while ((m = TOKEN_RE.exec(para)) !== null) {
+                var kind = m[1];
+                var parts = m[2].split('|');
+                var id, label, ans, mark;
+                if (kind === 'b') {
+                  id = parts[0];
+                  label = parts[1] || '';
+                  ans = parts[2] || '';
+                  mark = parts[3] || '';
+                } else {
+                  id = parts[0];
+                  label = 'マーカー';
+                  ans = parts[1] || '';
+                  mark = parts[2] || '';
+                }
+                if (!id || state.itemMap[id]) continue;
+                var extra = notesMap[id] || {};
+                var snippet = extra.prompt || extractContextSnippet(para, id);
+                var item = {
+                  id: id,
+                  packId: pack.id,
+                  lec: pack.lec,
+                  lecLabel: lecLabel,
+                  lecTitle: pack.title || lecLabel,
+                  secId: sec.id,
+                  secTitle: sec.title || '',
+                  page: sec.page || '',
+                  kind: kind === 'b' ? 'blank' : 'mark',
+                  label: kind === 'b' ? ('(' + label + ')') : 'マーカー',
+                  answer: ans,
+                  initialMark: mark, // '', 'x', 't'
+                  questionText: snippet,
+                  contextHtml: highlightTokenInPara(para, id),
+                  note: extra.note || ''
+                };
+                state.items.push(item);
+                state.itemMap[id] = item;
+              }
+            });
+
+            if (sec.mapQuiz && Array.isArray(sec.mapQuiz.items)) {
+              sec.mapQuiz.items.forEach(function (mi) {
+                if (!mi.id || state.itemMap[mi.id]) return;
+                var extra = notesMap[mi.id] || {};
+                var item = {
+                  id: mi.id,
+                  packId: pack.id,
+                  lec: pack.lec,
+                  lecLabel: lecLabel,
+                  lecTitle: pack.title || lecLabel,
+                  secId: sec.id,
+                  secTitle: sec.title || '',
+                  page: sec.page || '',
+                  kind: 'map',
+                  label: '地図 ' + (mi.label || ''),
+                  answer: mi.answer || '',
+                  initialMark: mi.mark || '',
+                  questionText: '【地図：' + (sec.mapQuiz.title || '') + '】' + (mi.prompt || '') + ' → ___TARGET_SLOT___',
+                  contextHtml: '【地図：' + escHtml(sec.mapQuiz.title || '') + '】' + escHtml(mi.prompt || '') + ' → <strong>' + escHtml(mi.answer || '') + '</strong>',
+                  note: extra.note || mi.note || ''
+                };
+                state.items.push(item);
+                state.itemMap[mi.id] = item;
+              });
+            }
+          });
+        });
+      }
+
+      /* ========= Dynamic Script Loader ========= */
+      function loadScript(filename) {
+        return new Promise(function (resolve) {
+          var s = document.createElement('script');
+          s.src = filename + '?v=' + Date.now();
+          s.async = true;
+          s.onload = function () {
+            loadedFileNames.push(filename);
+            resolve(true);
+          };
+          s.onerror = function () { resolve(false); };
+          document.head.appendChild(s);
+        });
+      }
+
+      /* ========= Filtering Helpers ========= */
+      function getFilteredItems(lecId, typeFilter, targetFilter) {
+        return state.items.filter(function (it) {
+          if (lecId && lecId !== 'all' && it.packId !== lecId) return false;
+          if (typeFilter && typeFilter !== 'all' && it.kind !== typeFilter) return false;
+          var r = getRec(it.id);
+          if (targetFilter === 'todo') return r.status !== 'mastered';
+          if (targetFilter === 'weak') return r.status === 'weak';
+          if (targetFilter === 'saved') return !!r.saved;
+          if (targetFilter === 'unseen') return r.status === 'unseen';
+          if (targetFilter === 'mastered') return r.status === 'mastered';
+          return true;
+        });
+      }
+
+      function populateLecSelect(selEl, selectedVal, includeAll) {
+        if (!selEl) return;
+        var html = includeAll ? '<option value="all">すべての講</option>' : '';
+        state.packs.forEach(function (p) {
+          html += '<option value="' + escHtml(p.id) + '">' + escHtml(p.title || ('第' + p.lec + '講')) + '</option>';
+        });
+        if (!html) html = '<option value="all">データ未登録</option>';
+        selEl.innerHTML = html;
+        if (selectedVal && selEl.querySelector('option[value="' + selectedVal.replace(/"/g, '') + '"]')) {
+          selEl.value = selectedVal;
+        } else if (selEl.options.length) {
+          selEl.selectedIndex = 0;
+        }
+      }
+
+      /* ========= Header & Tab Switching ========= */
+      function updateHeader() {
+        var sub = document.getElementById('headerSub');
+        var badge = document.getElementById('todayBadge');
+        if (sub) {
+          sub.textContent = state.packs.length
+            ? (state.packs.length + '講 · ' + state.items.length + '項目')
+            : 'データ待機中（第1講を追加してください）';
+        }
+        if (badge) badge.textContent = '今日 ' + state.daily.count + '問';
+      }
+
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        hideTokenInspector();
+        var views = document.querySelectorAll('.tab-view');
+        for (var i = 0; i < views.length; i++) {
+          views[i].classList.toggle('active', views[i].id === 'tab-' + tabName);
+        }
+        var btns = document.querySelectorAll('.nav-btn');
+        for (var j = 0; j < btns.length; j++) {
+          btns[j].classList.toggle('active', btns[j].getAttribute('data-tab') === tabName);
+        }
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        if (tabName === 'home') renderHome();
+        else if (tabName === 'read') renderRead();
+        else if (tabName === 'cards') renderCardStage();
+        else if (tabName === 'list') renderList();
+        else if (tabName === 'manage') renderManage();
+      }
+
+      /* ========= HOME TAB ========= */
+      function renderHome() {
+        var total = state.items.length;
+        var mastered = 0, weak = 0, unseen = 0, saved = 0;
+        state.items.forEach(function (it) {
+          var r = getRec(it.id);
+          if (r.status === 'mastered') mastered++;
+          else if (r.status === 'weak') weak++;
+          else unseen++;
+          if (r.saved) saved++;
+        });
+
+        var pct = total ? Math.round((mastered / total) * 100) : 0;
+        document.getElementById('homePct').innerHTML = pct + '<span>%</span>';
+        document.getElementById('homeRatio').textContent = mastered + ' / ' + total + ' 項目';
+        document.getElementById('homeLecCount').textContent = state.packs.length + '講 登録済';
+        document.getElementById('pbMastered').style.width = (total ? (mastered / total * 100) : 0) + '%';
+        document.getElementById('pbWeak').style.width = (total ? (weak / total * 100) : 0) + '%';
+        document.getElementById('statMastered').textContent = mastered;
+        document.getElementById('statWeak').textContent = weak;
+        document.getElementById('statUnseen').textContent = unseen;
+        document.getElementById('statSaved').textContent = saved;
+
+        var grid = document.getElementById('homeLecGrid');
+        if (!state.packs.length) {
+          grid.innerHTML =
+            '<div class="empty-state" style="grid-column:1/-1;">' +
+              '<div style="font-size:32px;margin-bottom:8px;">📚</div>' +
+              '<strong>世界史アプリ本体の準備が完了しています！</strong><br>' +
+              '同じフォルダに <code>sekaishi_lec1.js</code> を追加すると自動で読み込まれます。<br>' +
+              '<div style="margin-top:14px;">' +
+                '<button class="btn btn-accent" id="btnHomeLoadDemo" type="button">🧪 動作テスト用サンプルで試す</button>' +
+              '</div>' +
+            '</div>';
+          var demoBtn = document.getElementById('btnHomeLoadDemo');
+          if (demoBtn) {
+            demoBtn.addEventListener('click', function () {
+              toggleDemoMode(true);
+            });
+          }
+          return;
+        }
+
+        var html = '';
+        state.packs.forEach(function (p) {
+          var pItems = getFilteredItems(p.id, 'all', 'all');
+          var pm = 0, pw = 0, ps = 0;
+          pItems.forEach(function (it) {
+            var r = getRec(it.id);
+            if (r.status === 'mastered') pm++;
+            if (r.status === 'weak') pw++;
+            if (r.saved) ps++;
+          });
+          var ppct = pItems.length ? Math.round((pm / pItems.length) * 100) : 0;
+          html +=
+            '<button class="lec-card" type="button" data-pack="' + escHtml(p.id) + '">' +
+              '<div class="lec-head">' +
+                '<span class="lec-num">' + (p.lec > 0 ? ('第' + p.lec + '講') : 'DEMO') + '</span>' +
+                '<span class="lec-pct">' + ppct + '%</span>' +
+              '</div>' +
+              '<div class="lec-title">' + escHtml(p.title || ('第' + p.lec + '講')) + '</div>' +
+              '<div class="lec-bar"><div class="lec-bar-fill" style="width:' + ppct + '%"></div></div>' +
+              '<div class="lec-meta">' +
+                '<span>◯ ' + pm + '/' + pItems.length + '</span>' +
+                '<span>✕ ' + pw + (ps ? ' · 🔖' + ps : '') + '</span>' +
+              '</div>' +
+            '</button>';
+        });
+        grid.innerHTML = html;
+
+        var cards = grid.querySelectorAll('.lec-card');
+        for (var i = 0; i < cards.length; i++) {
+          cards[i].addEventListener('click', function () {
+            state.readLecId = this.getAttribute('data-pack');
+            state.readSecId = 'all';
+            state.revealedTokens = {};
+            switchTab('read');
+          });
+        }
+      }
+
+      /* ========= READ (RED SHEET) TAB ========= */
+      function shouldMaskItem(it) {
+        if (state.revealedTokens[it.id]) return false;
+        if (state.readMaskMode === 'none') return false;
+        if (state.readMaskMode === 'all') return true;
+        if (state.readMaskMode === 'blank') return it.kind === 'blank' || it.kind === 'map';
+        if (state.readMaskMode === 'weak') {
+          var r = getRec(it.id);
+          return r.status === 'weak' || it.initialMark === 'x' || it.initialMark === 't';
+        }
+        return false;
+      }
+
+      function renderParagraphWithTokens(para) {
+        var out = '';
+        var lastIdx = 0;
+        TOKEN_RE.lastIndex = 0;
+        var m;
+        while ((m = TOKEN_RE.exec(para)) !== null) {
+          out += escHtml(para.slice(lastIdx, m.index));
+          var kind = m[1];
+          var parts = m[2].split('|');
+          var id = parts[0];
+          var it = state.itemMap[id];
+          if (!it) {
+            out += escHtml(kind === 'b' ? (parts[2] || '') : (parts[1] || ''));
+          } else {
+            var rec = getRec(it.id);
+            var masked = shouldMaskItem(it);
+            var cls = 'tok ' + (it.kind === 'blank' ? 'tok-blank' : 'tok-mark');
+            if (masked) cls += ' is-masked';
+            if (rec.status === 'weak') cls += ' is-weak-ring';
+            else if (rec.status === 'mastered') cls += ' is-ok-ring';
+
+            var flagHtml = '';
+            if (rec.status === 'weak') flagHtml = '<span class="tok-flag tok-flag-weak">✕</span>';
+            else if (rec.status === 'mastered') flagHtml = '<span class="tok-flag tok-flag-ok">◯</span>';
+            else if (it.initialMark === 't') flagHtml = '<span class="tok-flag tok-flag-warn">△</span>';
+
+            out += '<span class="' + cls + '" data-item-id="' + escHtml(it.id) + '">' +
+              (it.kind === 'blank' ? '<span class="tok-num">' + escHtml(it.label) + '</span>' : '') +
+              '<span class="tok-ans">' + escHtml(it.answer) + '</span>' +
+              flagHtml +
+            '</span>';
+          }
+          lastIdx = TOKEN_RE.lastIndex;
+        }
+        out += escHtml(para.slice(lastIdx));
+        return out;
+      }
+
+      function renderRead() {
+        var lecSel = document.getElementById('readLecSelect');
+        var secSel = document.getElementById('readSecSelect');
+        var container = document.getElementById('readContent');
+
+        if (!state.packs.length) {
+          lecSel.innerHTML = '<option value="all">データ未登録</option>';
+          secSel.innerHTML = '<option value="all">全セクション</option>';
+          container.innerHTML = '<div class="panel empty-state">まだ講のデータがありません。<br>第1講のデータファイルを追加すると、ここに赤シート演習が表示されます。</div>';
+          return;
+        }
+
+        populateLecSelect(lecSel, state.readLecId, false);
+        state.readLecId = lecSel.value;
+
+        var pack = state.packs.find(function (p) { return p.id === state.readLecId; }) || state.packs[0];
+        var secHtml = '<option value="all">この講のすべて</option>';
+        (pack.sections || []).forEach(function (s) {
+          secHtml += '<option value="' + escHtml(s.id) + '">' + escHtml(s.title) + '</option>';
+        });
+        secSel.innerHTML = secHtml;
+        if (state.readSecId && secSel.querySelector('option[value="' + state.readSecId.replace(/"/g, '') + '"]')) {
+          secSel.value = state.readSecId;
+        } else {
+          state.readSecId = 'all';
+          secSel.value = 'all';
+        }
+
+        // Update mask chips
+        var chips = document.querySelectorAll('#readMaskChips .chip');
+        for (var i = 0; i < chips.length; i++) {
+          var mode = chips[i].getAttribute('data-mask');
+          chips[i].classList.remove('active', 'active-weak');
+          if (mode === state.readMaskMode) {
+            chips[i].classList.add(mode === 'weak' ? 'active-weak' : 'active');
+          }
+        }
+
+        var secs = (pack.sections || []).filter(function (s) {
+          return state.readSecId === 'all' || s.id === state.readSecId;
+        });
+
+        var html = '';
+        secs.forEach(function (sec) {
+          html += '<div class="section-card">' +
+            '<div class="section-header">' +
+              '<div>' +
+                '<div class="section-name">' + escHtml(sec.title) + '</div>' +
+                '<div class="section-sub">' + escHtml(pack.title) + (sec.page ? ' · ' + escHtml(sec.page) : '') + '</div>' +
+              '</div>' +
+            '</div>';
+
+          (sec.body || []).forEach(function (para) {
+            html += '<p class="body-para">' + renderParagraphWithTokens(para) + '</p>';
+          });
+
+          if (sec.mapQuiz && Array.isArray(sec.mapQuiz.items) && sec.mapQuiz.items.length) {
+            html += '<div class="map-box"><div class="map-title">🗺 地図問題：' + escHtml(sec.mapQuiz.title || '') + '</div>';
+            sec.mapQuiz.items.forEach(function (mi) {
+              var it = state.itemMap[mi.id];
+              if (!it) return;
+              var rec = getRec(it.id);
+              var masked = shouldMaskItem(it);
+              var cls = 'tok tok-blank' + (masked ? ' is-masked' : '') + (rec.status === 'weak' ? ' is-weak-ring' : (rec.status === 'mastered' ? ' is-ok-ring' : ''));
+              html += '<div class="map-item">' +
+                '<div style="flex:1;"><span class="map-label">' + escHtml(mi.label) + '</span>' + escHtml(mi.prompt) + '</div>' +
+                '<span class="' + cls + '" data-item-id="' + escHtml(it.id) + '"><span class="tok-ans">' + escHtml(it.answer) + '</span></span>' +
+              '</div>';
+            });
+            html += '</div>';
+          }
+
+          html += '</div>';
+        });
+
+        container.innerHTML = html;
+
+        var toks = container.querySelectorAll('.tok');
+        for (var t = 0; t < toks.length; t++) {
+          toks[t].addEventListener('click', function () {
+            var id = this.getAttribute('data-item-id');
+            if (!id) return;
+            if (this.classList.contains('is-masked')) {
+              state.revealedTokens[id] = true;
+            } else {
+              if (state.inspectedItemId === id) {
+                delete state.revealedTokens[id];
+              } else {
+                state.revealedTokens[id] = true;
+              }
+            }
+            showTokenInspector(id);
+            renderRead();
+          });
+        }
+      }
+
+      function showTokenInspector(itemId) {
+        var it = state.itemMap[itemId];
+        if (!it) return;
+        state.inspectedItemId = itemId;
+        var rec = getRec(itemId);
+        document.getElementById('tiAns').textContent = it.answer;
+        document.getElementById('tiMeta').textContent = it.lecLabel + ' ' + it.label + (it.note ? ' · ' + it.note : '');
+        var saveBtn = document.getElementById('tiBtnSave');
+        saveBtn.textContent = rec.saved ? '🔖済' : '🔖';
+        document.getElementById('tokenInspector').classList.add('show');
+      }
+
+      function hideTokenInspector() {
+        state.inspectedItemId = null;
+        document.getElementById('tokenInspector').classList.remove('show');
+      }
+
+      /* ========= FLASHCARDS TAB ========= */
+      function buildCardDeck(doShuffle) {
+        var lecSel = document.getElementById('cardLecSelect');
+        var typeSel = document.getElementById('cardTypeSelect');
+        populateLecSelect(lecSel, state.cardLecId, true);
+        state.cardLecId = lecSel.value;
+        state.cardType = typeSel.value;
+
+        var chips = document.querySelectorAll('#cardTargetChips .chip');
+        for (var i = 0; i < chips.length; i++) {
+          var t = chips[i].getAttribute('data-target');
+          chips[i].classList.remove('active', 'active-weak', 'active-save');
+          if (t === state.cardTarget) {
+            chips[i].classList.add(t === 'weak' ? 'active-weak' : (t === 'saved' ? 'active-save' : 'active'));
+          }
+        }
+
+        var deck = getFilteredItems(state.cardLecId, state.cardType, state.cardTarget);
+        state.cardDeck = doShuffle ? shuffleArr(deck) : deck;
+        state.cardIndex = 0;
+        state.cardFlipped = false;
+        state.cardUndoStack = [];
+        state.cardSessionStats = { ok: 0, weak: 0 };
+        renderCardStage();
+      }
+
+      function formatQuestionHtml(qText) {
+        return escHtml(qText).replace(/___TARGET_SLOT___/g, '<span class="q-blank"> ？ </span>');
+      }
+
+      function renderCardStage() {
+        var stage = document.getElementById('swipeStage');
+        var dock = document.getElementById('cardDock');
+        var progText = document.getElementById('cardProgressText');
+        var total = state.cardDeck.length;
+
+        if (!state.items.length) {
+          progText.textContent = '0 / 0';
+          dock.style.display = 'none';
+          stage.innerHTML = '<div class="panel empty-state">データがありません。<br>第1講のデータファイルを追加するとカード演習が使えます。</div>';
+          return;
+        }
+
+        if (!total) {
+          progText.textContent = '0 / 0';
+          dock.style.display = 'none';
+          stage.innerHTML =
+            '<div class="panel empty-state">' +
+              '<div style="font-size:28px;margin-bottom:8px;">✨</div>' +
+              'この条件に該当する問題はありません。<br>' +
+              '<div style="margin-top:14px;"><button class="btn btn-primary" id="btnShowAllCards" type="button">「すべて」を表示する</button></div>' +
+            '</div>';
+          var b = document.getElementById('btnShowAllCards');
+          if (b) b.addEventListener('click', function () { state.cardTarget = 'all'; buildCardDeck(false); });
+          return;
+        }
+
+        if (state.cardIndex >= total) {
+          progText.textContent = total + ' / ' + total + ' 完了';
+          dock.style.display = 'none';
+          stage.innerHTML =
+            '<div class="panel empty-state">' +
+              '<div style="font-size:34px;margin-bottom:8px;">🎉</div>' +
+              '<div style="font-size:18px;font-weight:900;color:var(--text);margin-bottom:8px;">1周クリア！</div>' +
+              '<div style="margin-bottom:16px;">◯ 覚えてる：<strong class="c-ok">' + state.cardSessionStats.ok + '</strong>問 ／ ✕ 覚えてない：<strong class="c-weak">' + state.cardSessionStats.weak + '</strong>問</div>' +
+              '<div style="display:flex;flex-direction:column;gap:8px;">' +
+                '<button class="btn btn-weak btn-block" id="btnRetryWeakDeck" type="button">🔥 覚えてないだけもう1周</button>' +
+                '<button class="btn btn-primary btn-block" id="btnRestartSameDeck" type="button">↻ 同じ範囲を最初から</button>' +
+              '</div>' +
+            '</div>';
+          document.getElementById('btnRetryWeakDeck').addEventListener('click', function () {
+            state.cardTarget = 'weak';
+            buildCardDeck(true);
+          });
+          document.getElementById('btnRestartSameDeck').addEventListener('click', function () {
+            buildCardDeck(false);
+          });
+          return;
+        }
+
+        dock.style.display = 'grid';
+        progText.textContent = (state.cardIndex + 1) + ' / ' + total;
+        var it = state.cardDeck[state.cardIndex];
+        var rec = getRec(it.id);
+        var userMemo = state.memos[it.id] || '';
+
+        var saveBtn = document.getElementById('btnSwipeSave');
+        saveBtn.classList.toggle('saved', rec.saved);
+        saveBtn.textContent = rec.saved ? '🔖' : '☆';
+
+        var stBadge = rec.status === 'mastered'
+          ? '<span class="badge badge-ok">覚えてる</span>'
+          : (rec.status === 'weak' ? '<span class="badge badge-weak">苦手 ✕</span>' : '<span class="badge">未学習</span>');
+
+        var innerHtml = '';
+        if (!state.cardFlipped) {
+          innerHtml =
+            '<div class="card-meta-bar">' +
+              '<div class="badge-group">' +
+                '<span class="badge badge-accent">' + escHtml(it.lecLabel) + '</span>' +
+                '<span class="badge">' + escHtml(it.label) + '</span>' +
+                stBadge +
+              '</div>' +
+              '<button class="bookmark-btn ' + (rec.saved ? 'saved' : '') + ' js-card-save" type="button" aria-label="保存">' + (rec.saved ? '🔖' : '☆') + '</button>' +
+            '</div>' +
+            '<div style="flex:1;display:flex;flex-direction:column;justify-content:center;">' +
+              '<div style="font-size:11.5px;color:var(--text-dim);font-weight:700;margin-bottom:4px;">' + escHtml(it.secTitle) + '</div>' +
+              '<div class="card-question">' + formatQuestionHtml(it.questionText) + '</div>' +
+            '</div>' +
+            '<div class="tap-hint">タップで答えを表示 ／ 右スワイプ◯・左スワイプ✕</div>';
+        } else {
+          innerHtml =
+            '<div class="card-meta-bar">' +
+              '<div class="badge-group">' +
+                '<span class="badge badge-accent">' + escHtml(it.lecLabel) + ' ' + escHtml(it.label) + '</span>' +
+                stBadge +
+              '</div>' +
+              '<button class="bookmark-btn ' + (rec.saved ? 'saved' : '') + ' js-card-save" type="button" aria-label="保存">' + (rec.saved ? '🔖' : '☆') + '</button>' +
+            '</div>' +
+            '<div class="card-answer-box"><div class="card-answer-text">' + escHtml(it.answer) + '</div></div>' +
+            '<div class="card-context-full">' + it.contextHtml + '</div>' +
+            (it.note ? '<div class="card-note-box">📌 補足：' + escHtml(it.note) + '</div>' : '') +
+            (userMemo ? '<div class="card-note-box">✏️ メモ：' + escHtml(userMemo) + '</div>' : '') +
+            '<div class="tap-hint">タップで問題に戻る ／ 左右スワイプで次へ</div>';
+        }
+
+        stage.innerHTML =
+          '<div class="flashcard" id="activeFlashcard">' +
+            '<div class="swipe-stamp stamp-ok" id="stampOk">覚えてる ◯</div>' +
+            '<div class="swipe-stamp stamp-weak" id="stampWeak">✕ 覚えてない</div>' +
+            innerHtml +
+          '</div>';
+
+        bindCardInteractions(it);
+      }
+
+      function classifyCurrentCard(status, animateDir) {
+        if (state.cardIndex >= state.cardDeck.length) return;
+        var it = state.cardDeck[state.cardIndex];
+        var prevRec = Object.assign({}, getRec(it.id));
+        state.cardUndoStack.push({ index: state.cardIndex, itemId: it.id, prevRec: prevRec, addedAs: status });
+
+        setItemStatus(it.id, status, true);
+        if (status === 'mastered') state.cardSessionStats.ok++;
+        else state.cardSessionStats.weak++;
+
+        var cardEl = document.getElementById('activeFlashcard');
+        if (cardEl && animateDir) {
+          cardEl.style.transition = 'transform 0.22s ease, opacity 0.22s ease';
+          cardEl.style.transform = 'translateX(' + (animateDir > 0 ? 320 : -320) + 'px) rotate(' + (animateDir > 0 ? 14 : -14) + 'deg)';
+          cardEl.style.opacity = '0';
+          setTimeout(function () {
+            state.cardIndex++;
+            state.cardFlipped = false;
+            renderCardStage();
+          }, 190);
+        } else {
+          state.cardIndex++;
+          state.cardFlipped = false;
+          renderCardStage();
+        }
+      }
+
+      function undoCard() {
+        if (!state.cardUndoStack.length) {
+          showToast('戻せる操作がありません');
+          return;
+        }
+        var last = state.cardUndoStack.pop();
+        state.progress[last.itemId] = last.prevRec;
+        saveProgress();
+        if (last.addedAs === 'mastered' && state.cardSessionStats.ok > 0) state.cardSessionStats.ok--;
+        if (last.addedAs === 'weak' && state.cardSessionStats.weak > 0) state.cardSessionStats.weak--;
+        state.cardIndex = last.index;
+        state.cardFlipped = false;
+        renderCardStage();
+        showToast('↩ 1つ前に戻しました');
+      }
+
+      function bindCardInteractions(it) {
+        var cardEl = document.getElementById('activeFlashcard');
+        if (!cardEl) return;
+
+        var saveBtns = cardEl.querySelectorAll('.js-card-save');
+        for (var i = 0; i < saveBtns.length; i++) {
+          saveBtns[i].addEventListener('click', function (e) {
+            e.stopPropagation();
+            var s = toggleItemSaved(it.id);
+            showToast(s ? '🔖 保存しました' : '保存を解除しました');
+            renderCardStage();
+          });
+        }
+
+        // Touch swipe & tap flip
+        var startX = 0, startY = 0, dx = 0, dragging = false, moved = false;
+        var stampOk = document.getElementById('stampOk');
+        var stampWeak = document.getElementById('stampWeak');
+
+        cardEl.addEventListener('touchstart', function (e) {
+          if (e.touches.length !== 1) return;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          dx = 0;
+          dragging = true;
+          moved = false;
+          cardEl.style.transition = 'none';
+        }, { passive: true });
+
+        cardEl.addEventListener('touchmove', function (e) {
+          if (!dragging) return;
+          var curX = e.touches[0].clientX;
+          var curY = e.touches[0].clientY;
+          dx = curX - startX;
+          var dy = curY - startY;
+          if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
+            moved = true;
+            cardEl.style.transform = 'translateX(' + dx + 'px) rotate(' + (dx * 0.04) + 'deg)';
+            var ratio = Math.min(Math.abs(dx) / 90, 1);
+            if (dx > 0) {
+              stampOk.style.opacity = ratio;
+              stampWeak.style.opacity = 0;
+            } else {
+              stampWeak.style.opacity = ratio;
+              stampOk.style.opacity = 0;
+            }
+          }
+        }, { passive: true });
+
+        cardEl.addEventListener('touchend', function () {
+          if (!dragging) return;
+          dragging = false;
+          if (moved && Math.abs(dx) > 85) {
+            classifyCurrentCard(dx > 0 ? 'mastered' : 'weak', dx > 0 ? 1 : -1);
+          } else {
+            cardEl.style.transition = 'transform 0.2s ease';
+            cardEl.style.transform = '';
+            stampOk.style.opacity = 0;
+            stampWeak.style.opacity = 0;
+          }
+        });
+
+        cardEl.addEventListener('click', function () {
+          if (moved) return;
+          state.cardFlipped = !state.cardFlipped;
+          renderCardStage();
+        });
+      }
+
+      /* ========= LIST TAB ========= */
+      function renderList() {
+        var lecSel = document.getElementById('listLecSelect');
+        populateLecSelect(lecSel, state.listLecId, true);
+        state.listLecId = lecSel.value;
+
+        var q = (state.listSearch || '').trim().toLowerCase();
+        var items = getFilteredItems(state.listLecId, 'all', state.listStatus).filter(function (it) {
+          if (!q) return true;
+          var hay = (it.answer + ' ' + it.questionText + ' ' + it.secTitle + ' ' + it.lecTitle + ' ' + (it.note || '') + ' ' + (state.memos[it.id] || '')).toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+
+        document.getElementById('listCountText').textContent = items.length + '件';
+        document.getElementById('btnListMaskToggle').textContent = '🟥 赤シート：' + (state.listMasked ? 'ON' : 'OFF');
+
+        var container = document.getElementById('listContainer');
+        if (!items.length) {
+          container.innerHTML = '<div class="panel empty-state">該当する項目がありません。</div>';
+          return;
+        }
+
+        var html = '';
+        items.forEach(function (it) {
+          var rec = getRec(it.id);
+          var st = rec.status === 'mastered'
+            ? '<span class="badge badge-ok">◯</span>'
+            : (rec.status === 'weak' ? '<span class="badge badge-weak">✕</span>' : '<span class="badge">未</span>');
+          var isMasked = state.listMasked && !state.listUnmasked[it.id];
+          html +=
+            '<div class="list-item" data-id="' + escHtml(it.id) + '">' +
+              '<div class="list-item-top">' +
+                '<span class="list-ans ' + (isMasked ? 'masked' : '') + ' js-list-ans">' + escHtml(it.answer) + '</span>' +
+                '<div style="display:flex;gap:5px;align-items:center;">' +
+                  '<span class="badge badge-accent">' + escHtml(it.lecLabel) + '</span>' +
+                  st +
+                  (rec.saved ? '<span class="badge">🔖</span>' : '') +
+                  '<button class="btn btn-sm js-list-detail" type="button">詳細</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="list-ctx">' + escHtml(it.questionText.replace(/___TARGET_SLOT___/g, '【 ？ 】')) + '</div>' +
+            '</div>';
+        });
+        container.innerHTML = html;
+
+        var ansEls = container.querySelectorAll('.js-list-ans');
+        for (var i = 0; i < ansEls.length; i++) {
+          ansEls[i].addEventListener('click', function () {
+            if (!state.listMasked) return;
+            var id = this.closest('.list-item').getAttribute('data-id');
+            state.listUnmasked[id] = !state.listUnmasked[id];
+            renderList();
+          });
+        }
+        var detBtns = container.querySelectorAll('.js-list-detail');
+        for (var j = 0; j < detBtns.length; j++) {
+          detBtns[j].addEventListener('click', function () {
+            var id = this.closest('.list-item').getAttribute('data-id');
+            openDetailModal(id);
+          });
+        }
+      }
+
+      /* ========= DETAIL MODAL ========= */
+      function openDetailModal(id) {
+        var it = state.itemMap[id];
+        if (!it) return;
+        state.modalItemId = id;
+        var rec = getRec(id);
+        document.getElementById('modalMeta').textContent = it.lecTitle + ' · ' + it.secTitle + ' ' + it.label;
+        document.getElementById('modalAnswer').textContent = it.answer;
+        document.getElementById('modalContext').innerHTML = it.contextHtml;
+        document.getElementById('modalNoteStatic').innerHTML = it.note
+          ? '<div class="card-note-box">📌 補足：' + escHtml(it.note) + '</div>'
+          : '';
+        document.getElementById('modalUserMemo').value = state.memos[id] || '';
+        document.getElementById('modalBtnSave').textContent = rec.saved ? '🔖 保存済' : '🔖 保存';
+        document.getElementById('detailModal').classList.add('show');
+      }
+
+      function closeDetailModal() {
+        if (state.modalItemId) {
+          var v = document.getElementById('modalUserMemo').value.trim();
+          if (v) state.memos[state.modalItemId] = v;
+          else delete state.memos[state.modalItemId];
+          saveMemos();
+        }
+        state.modalItemId = null;
+        document.getElementById('detailModal').classList.remove('show');
+        if (state.activeTab === 'list') renderList();
+      }
+
+      /* ========= MANAGE TAB ========= */
+      function isDemoEnabled() {
+        try { return localStorage.getItem(DEMO_FLAG_KEY) === '1'; } catch (e) { return false; }
+      }
+
+      function toggleDemoMode(forceOn) {
+        var next = typeof forceOn === 'boolean' ? forceOn : !isDemoEnabled();
+        try { localStorage.setItem(DEMO_FLAG_KEY, next ? '1' : '0'); } catch (e) {}
+        rebuildAllPacks();
+        showToast(next ? '🧪 動作テスト用サンプルを読み込みました' : 'サンプルを非表示にしました');
+      }
+
+      function renderManage() {
+        var info = document.getElementById('loadedPacksInfo');
+        if (state.packs.length) {
+          info.innerHTML = state.packs.map(function (p) {
+            var cnt = getFilteredItems(p.id, 'all', 'all').length;
+            return '• <strong>' + escHtml(p.title) + '</strong>（' + cnt + '項目）';
+          }).join('<br>');
+        } else {
+          info.innerHTML = '読み込まれたデータファイルはありません。<br><code>sekaishi_lec1.js</code> などを同じフォルダに配置すると自動認識します。';
+        }
+        var demoBtn = document.getElementById('btnToggleDemo');
+        if (demoBtn) {
+          demoBtn.textContent = isDemoEnabled() ? '🧪 動作テスト用サンプルを消す' : '🧪 動作テスト用サンプルを読み込む';
+        }
+      }
+
+      function rebuildAllPacks() {
+        var combined = rawPacks.slice();
+        try {
+          var custom = JSON.parse(localStorage.getItem(CUSTOM_PACKS_KEY) || '[]');
+          if (Array.isArray(custom) && custom.length) combined = combined.concat(custom);
+        } catch (e) {}
+        if (isDemoEnabled()) {
+          combined.push(DEMO_PACK);
+        }
+        compilePacks(combined);
+        updateHeader();
+        renderHome();
+        buildCardDeck(false);
+        if (state.activeTab === 'read') renderRead();
+        if (state.activeTab === 'list') renderList();
+        if (state.activeTab === 'manage') renderManage();
+      }
+
+      /* ========= Events ========= */
+      function wireEvents() {
+        // Bottom Nav
+        var navBtns = document.querySelectorAll('.nav-btn');
+        for (var i = 0; i < navBtns.length; i++) {
+          navBtns[i].addEventListener('click', function () {
+            switchTab(this.getAttribute('data-tab'));
+          });
+        }
+
+        // Theme toggle
+        document.getElementById('btnThemeToggle').addEventListener('click', function () {
+          var cur = document.documentElement.getAttribute('data-theme') || 'dark';
+          applyTheme(cur === 'dark' ? 'light' : 'dark', true);
+        });
+
+        // Home quick buttons
+        document.getElementById('btnQuickWeakCards').addEventListener('click', function () {
+          state.cardLecId = 'all';
+          state.cardType = 'all';
+          state.cardTarget = 'weak';
+          buildCardDeck(true);
+          switchTab('cards');
+        });
+        document.getElementById('btnQuickReadWeak').addEventListener('click', function () {
+          state.readMaskMode = 'weak';
+          state.revealedTokens = {};
+          switchTab('read');
+        });
+
+        // Read tab controls
+        document.getElementById('readLecSelect').addEventListener('change', function () {
+          state.readLecId = this.value;
+          state.readSecId = 'all';
+          state.revealedTokens = {};
+          hideTokenInspector();
+          renderRead();
+        });
+        document.getElementById('readSecSelect').addEventListener('change', function () {
+          state.readSecId = this.value;
+          state.revealedTokens = {};
+          hideTokenInspector();
+          renderRead();
+        });
+        var maskChips = document.querySelectorAll('#readMaskChips .chip');
+        for (var m = 0; m < maskChips.length; m++) {
+          maskChips[m].addEventListener('click', function () {
+            state.readMaskMode = this.getAttribute('data-mask');
+            state.revealedTokens = {};
+            renderRead();
+          });
+        }
+        document.getElementById('btnReadResetMask').addEventListener('click', function () {
+          state.revealedTokens = {};
+          if (state.readMaskMode === 'none') state.readMaskMode = 'blank';
+          renderRead();
+          showToast('🟥 すべて隠しました');
+        });
+        document.getElementById('btnReadToCards').addEventListener('click', function () {
+          state.cardLecId = state.readLecId || 'all';
+          state.cardTarget = 'todo';
+          buildCardDeck(false);
+          switchTab('cards');
+        });
+
+        // Token Inspector buttons
+        document.getElementById('tiBtnOk').addEventListener('click', function () {
+          if (!state.inspectedItemId) return;
+          setItemStatus(state.inspectedItemId, 'mastered', true);
+          showToast('◯ 覚えたにしました');
+          renderRead();
+        });
+        document.getElementById('tiBtnWeak').addEventListener('click', function () {
+          if (!state.inspectedItemId) return;
+          setItemStatus(state.inspectedItemId, 'weak', true);
+          showToast('✕ 苦手に登録しました');
+          renderRead();
+        });
+        document.getElementById('tiBtnSave').addEventListener('click', function () {
+          if (!state.inspectedItemId) return;
+          var s = toggleItemSaved(state.inspectedItemId);
+          showToast(s ? '🔖 保存しました' : '保存を解除しました');
+          showTokenInspector(state.inspectedItemId);
+        });
+        document.getElementById('tiBtnClose').addEventListener('click', hideTokenInspector);
+
+        // Card tab controls
+        document.getElementById('cardLecSelect').addEventListener('change', function () {
+          state.cardLecId = this.value;
+          buildCardDeck(false);
+        });
+        document.getElementById('cardTypeSelect').addEventListener('change', function () {
+          state.cardType = this.value;
+          buildCardDeck(false);
+        });
+        var cardChips = document.querySelectorAll('#cardTargetChips .chip');
+        for (var c = 0; c < cardChips.length; c++) {
+          cardChips[c].addEventListener('click', function () {
+            state.cardTarget = this.getAttribute('data-target');
+            buildCardDeck(false);
+          });
+        }
+        document.getElementById('btnCardShuffle').addEventListener('click', function () {
+          buildCardDeck(true);
+          showToast('🔀 シャッフルしました');
+        });
+        document.getElementById('btnCardUndo').addEventListener('click', undoCard);
+        document.getElementById('btnSwipeWeak').addEventListener('click', function () { classifyCurrentCard('weak', -1); });
+        document.getElementById('btnSwipeOk').addEventListener('click', function () { classifyCurrentCard('mastered', 1); });
+        document.getElementById('btnSwipeFlip').addEventListener('click', function () {
+          state.cardFlipped = !state.cardFlipped;
+          renderCardStage();
+        });
+        document.getElementById('btnSwipeSave').addEventListener('click', function () {
+          if (state.cardIndex >= state.cardDeck.length) return;
+          var it = state.cardDeck[state.cardIndex];
+          var s = toggleItemSaved(it.id);
+          showToast(s ? '🔖 保存しました' : '保存を解除しました');
+          renderCardStage();
+        });
+
+        // List tab controls
+        document.getElementById('listSearchInput').addEventListener('input', function () {
+          state.listSearch = this.value;
+          renderList();
+        });
+        document.getElementById('listLecSelect').addEventListener('change', function () {
+          state.listLecId = this.value;
+          renderList();
+        });
+        document.getElementById('listStatusSelect').addEventListener('change', function () {
+          state.listStatus = this.value;
+          renderList();
+        });
+        document.getElementById('btnListMaskToggle').addEventListener('click', function () {
+          state.listMasked = !state.listMasked;
+          state.listUnmasked = {};
+          renderList();
+        });
+
+        // Modal controls
+        document.getElementById('btnCloseModal').addEventListener('click', closeDetailModal);
+        document.getElementById('detailModal').addEventListener('click', function (e) {
+          if (e.target === this) closeDetailModal();
+        });
+        document.getElementById('modalBtnOk').addEventListener('click', function () {
+          if (!state.modalItemId) return;
+          setItemStatus(state.modalItemId, 'mastered', true);
+          showToast('◯ 覚えたにしました');
+          closeDetailModal();
+        });
+        document.getElementById('modalBtnWeak').addEventListener('click', function () {
+          if (!state.modalItemId) return;
+          setItemStatus(state.modalItemId, 'weak', true);
+          showToast('✕ 苦手に登録しました');
+          closeDetailModal();
+        });
+        document.getElementById('modalBtnSave').addEventListener('click', function () {
+          if (!state.modalItemId) return;
+          var s = toggleItemSaved(state.modalItemId);
+          document.getElementById('modalBtnSave').textContent = s ? '🔖 保存済' : '🔖 保存';
+        });
+
+        // Manage tab controls
+        document.getElementById('btnToggleDemo').addEventListener('click', function () {
+          toggleDemoMode();
+        });
+        document.getElementById('btnExportBackup').addEventListener('click', function () {
+          var payload = {
+            version: 1,
+            exportedAt: new Date().toISOString(),
+            progress: state.progress,
+            memos: state.memos,
+            daily: state.daily
+          };
+          var json = JSON.stringify(payload, null, 2);
+          var ta = document.getElementById('backupTextarea');
+          ta.value = json;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(json).then(function () {
+              showToast('📤 バックアップをコピーしました');
+            }).catch(function () {
+              showToast('📤 バックアップを表示しました');
+            });
+          } else {
+            showToast('📤 バックアップを表示しました');
+          }
+        });
+        document.getElementById('btnImportBackup').addEventListener('click', function () {
+          var raw = document.getElementById('backupTextarea').value.trim();
+          if (!raw) { showToast('JSONを貼り付けてください'); return; }
+          try {
+            var data = JSON.parse(raw);
+            if (data.progress) state.progress = data.progress;
+            if (data.memos) state.memos = data.memos;
+            saveProgress();
+            saveMemos();
+            renderHome();
+            showToast('📥 学習履歴を復元しました');
+          } catch (e) {
+            showToast('JSONの形式が正しくありません');
+          }
+        });
+        document.getElementById('btnAddCustomPack').addEventListener('click', function () {
+          var raw = document.getElementById('customPackTextarea').value.trim();
+          if (!raw) { showToast('JSONを貼り付けてください'); return; }
+          try {
+            var pack = JSON.parse(raw);
+            if (!pack.id || !Array.isArray(pack.sections)) throw new Error('invalid');
+            var list = JSON.parse(localStorage.getItem(CUSTOM_PACKS_KEY) || '[]');
+            list = list.filter(function (p) { return p.id !== pack.id; });
+            list.push(pack);
+            localStorage.setItem(CUSTOM_PACKS_KEY, JSON.stringify(list));
+            document.getElementById('customPackTextarea').value = '';
+            rebuildAllPacks();
+            showToast('＋ パックを追加しました');
+          } catch (e) {
+            showToast('パックJSONの形式が正しくありません');
+          }
+        });
+        document.getElementById('btnClearCustomPacks').addEventListener('click', function () {
+          localStorage.removeItem(CUSTOM_PACKS_KEY);
+          rebuildAllPacks();
+          showToast('手動パックを削除しました');
+        });
+        document.getElementById('btnResetProgress').addEventListener('click', function () {
+          if (!confirm('学習履歴（覚えた・苦手・保存）をすべて初期状態に戻しますか？')) return;
+          state.progress = {};
+          saveProgress();
+          renderHome();
+          buildCardDeck(false);
+          showToast('学習履歴をリセットしました');
+        });
+      }
+
+      /* ========= Splash Controller & Boot ========= */
+      var splashDismissed = false, splashAnimDone = false, splashDataDone = false;
+      function dismissSplash() {
+        if (splashDismissed) return;
+        splashDismissed = true;
+        var el = document.getElementById('splashScreen');
+        if (!el) return;
+        el.classList.add('is-leaving');
+        setTimeout(function () { el.classList.add('is-gone'); }, 380);
+      }
+      function tryDismissSplash() {
+        if (splashAnimDone && splashDataDone) dismissSplash();
+      }
+
+      function boot() {
+        applyTheme(getThemePref(), false);
+        loadStorage();
+        wireEvents();
+
+        var splashEl = document.getElementById('splashScreen');
+        if (splashEl) splashEl.addEventListener('click', dismissSplash);
+        setTimeout(function () { splashAnimDone = true; tryDismissSplash(); }, 1150);
+        setTimeout(dismissSplash, 3000);
+
+        Promise.all(CANDIDATE_FILES.map(loadScript)).then(function () {
+          if (rawPacks.length > 0) {
+            try { localStorage.setItem(PACK_CACHE_KEY, JSON.stringify(rawPacks)); } catch (e) {}
+          } else {
+            try {
+              var cached = JSON.parse(localStorage.getItem(PACK_CACHE_KEY) || '[]');
+              if (Array.isArray(cached) && cached.length) rawPacks = cached;
+            } catch (e) {}
+          }
+          rebuildAllPacks();
+          var sub = document.getElementById('splashSub');
+          if (sub && state.items.length) {
+            sub.textContent = state.packs.length + '講 · ' + state.items.length + ' ITEMS';
+          }
+          splashDataDone = true;
+          tryDismissSplash();
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+  </script>
+</body>
+</html>
